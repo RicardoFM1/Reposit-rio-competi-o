@@ -1,0 +1,13 @@
+.tabela {
+    border: 1px solid rgb(194, 108, 58) !important;
+    border-spacing: 0;
+    border-radius: 10px;
+    border-collapse: separate;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+.tabelaHeader {
+    background-color: rgb(194, 108, 58) !important;
+    color: white !important;
+}

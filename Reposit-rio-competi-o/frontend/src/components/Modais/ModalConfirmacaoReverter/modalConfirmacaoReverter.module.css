@@ -1,0 +1,9 @@
+.btnSubmit {
+    background-color: rgb(194, 108, 58) !important;
+    border: unset !important;
+}
+
+.btnCancelar{
+     background-color: rgb(238, 169, 128) !important;
+    border: none !important;
+}

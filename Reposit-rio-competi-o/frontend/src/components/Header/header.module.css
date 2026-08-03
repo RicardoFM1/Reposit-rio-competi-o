@@ -1,0 +1,43 @@
+.logo {
+    width: 60px;
+
+}
+
+.navbar {
+    display: flex !important;
+    justify-content: space-between !important;
+    border-bottom: 2px solid rgba(245, 245, 220, 0.685) !important; 
+}
+
+.divCentro {
+    display: flex !important;
+    gap: 20px !important;
+}
+
+.divCentro>button {
+    background-color: unset !important;
+    border: unset !important;
+    color: black;
+    border-bottom: 1px solid goldenrod !important;
+}
+
+.divCentro>button:hover {
+    color: gray !important;
+}
+
+
+.btnSair {
+    background-color: rgb(238, 169, 128) !important;
+    border: none !important;
+    margin-right: 10px !important;
+}
+
+@media (max-width: 1024px) {
+    .divCentro {
+        display: none !important
+    }
+
+    .btnSair {
+        display: none !important
+    }
+}

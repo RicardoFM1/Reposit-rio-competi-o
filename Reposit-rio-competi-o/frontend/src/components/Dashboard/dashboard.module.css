@@ -1,0 +1,34 @@
+.btnExportar {
+    background-color: rgb(194, 108, 58) !important;
+    border: unset !important;
+    margin-top: 30px !important;
+}
+
+body {
+    overflow: hidden;
+}
+
+.divCards {
+    width: 100%;
+    height: 20vh;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.card{
+    display: flex;
+    text-align: center;
+    font-size: 30px !important;
+    width: 15%;
+}
+
+.cardHeader {
+    background-color: rgb(194, 108, 58) !important;
+    color: white !important;
+}
+
+.cardBody{
+   background-color: rgb(238, 169, 128) !important;
+ font-size: 35px !important;
+}

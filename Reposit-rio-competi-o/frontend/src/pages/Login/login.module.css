@@ -1,0 +1,41 @@
+
+.divLogin{
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.divFoto{
+    flex: 0 0 60%;
+    object-fit: contain;
+    overflow: hidden;
+}
+
+.imagem{
+    width: 100%;
+    overflow: hidden;
+    height: 100%;
+}
+
+.divForm{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 45px;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    
+}
+
+.logo{
+    width: 75px;
+}
+
+.btnSubmit{
+    background-color: rgb(194, 108, 58) !important;
+    border: unset !important;
+
+}
