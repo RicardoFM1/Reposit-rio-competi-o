@@ -8,8 +8,6 @@ require_once __DIR__ . "/../Controllers/Mesa/mesaController.php";
 require_once __DIR__ . "/../Controllers/Convidado/convidadoController.php";
 require_once __DIR__ . "/../Controllers/Checkin/checkinController.php";
 require_once __DIR__ . "/../Controllers/Dashboard/dashboardController.php";
-
-
 require_once __DIR__ . "/../Middleware/middleware.php";
 
 header('Access-Control-Allow-Origin: *');
@@ -27,105 +25,16 @@ if ($metodo === 'OPTIONS') {
     exit;
 }
 
-if ($rota === '/usuario') {
-    $controller = new UsuarioController();
-
-    if ($metodo === 'GET') {
-        $controller->listarUsuario();
-    }
-    if ($metodo === 'POST') {
-        $controller->criarUsuario();
-    }
-    if ($metodo === 'PUT') {
-        $controller->atualizarUsuario();
-    }
-    if ($metodo === 'DELETE') {
-        $controller->deletarUsuario();
-    }
-}
-
-if ($rota === '/usuario/login') {
-    $controller = new UsuarioController();
-
-
-    if ($metodo === 'POST') {
-        $controller->fazerLogin();
-    }
-}
-
-if ($rota === '/mesa') {
-    $controller = new MesaController();
-
-    if ($metodo === 'GET') {
-        $controller->listarMesas();
-    }
-    if ($metodo === 'POST') {
-        $controller->criarMesa();
-    }
-    if ($metodo === 'PUT') {
-        $controller->atualizarMesa();
-    }
-    if ($metodo === 'DELETE') {
-        $controller->deletarMesa();
-    }
-}
-
-if ($rota === '/convidado') {
-    $controller = new ConvidadoController();
-
-    if ($metodo === 'GET' && empty($_GET['id_convidado'])) {
-        $controller->listarConvidados();
-    }
-
-    if ($metodo === 'GET' && !empty($_GET['id_convidado'])) {
-        $controller->buscarConvidadoPorId();
-    }
-    if ($metodo === 'POST') {
-        $controller->criarConvidado();
-    }
-    if ($metodo === 'PUT') {
-        $controller->atualizarConvidado();
-    }
-    if ($metodo === 'DELETE') {
-        $controller->deletarConvidado();
-    }
-}
-
-if ($rota === '/checkin') {
-    $controller = new CheckinController();
-
-    if ($metodo === 'GET') {
-        $controller->listarCheckins();
-    }
-    if ($metodo === 'POST') {
-        $controller->confirmarCheckin();
-    }
-}
-
-if ($rota === '/checkin/cancelar') {
-    $controller = new CheckinController();
-
-
-    if ($metodo === 'PUT') {
-        $controller->cancelarCheckin();
-    }
-}
+require_once __DIR__ . "/usuario.php";
+require_once __DIR__ . "/mesa.php";
+require_once __DIR__ . "/convidado.php";
+require_once __DIR__ . "/checkin.php";
+require_once __DIR__ . "/dashboard.php";
 
 if ($rota === '/retrieve') {
     if ($metodo === 'GET') {
-
         http_response_code(200);
         echo json_encode(Middleware::validarMiddleware());
-        exit;
-    }
-}
-
-if ($rota === '/dashboard') {
-    $controller = new DashboardController();
-    if ($metodo === 'GET') {
-
-        http_response_code(200);
-        echo json_encode($controller->listarDashboard());
         exit;
     }
 }
