@@ -3,6 +3,8 @@ import style from "./dashboard.module.css"
 import { useEffect, useState } from "react"
 import Api from "../../service/api"
 import Tabela from "../Tabela/tabela"
+import jsPDF from "jspdf"
+import autoTable from "jspdf-autotable"
 import { useNavigate } from "react-router"
 
 const Dashboard = () => {
@@ -50,6 +52,47 @@ const Dashboard = () => {
 
     const [convidados, setConvidados] = useState([])
 
+    const exportarPdf = () => {
+        const doc = new jsPDF({ unit: 'pt', format: 'a4' })
+        const margin = 40
+        let y = 40
+
+        doc.setFontSize(18)
+        doc.text('Dashboard de convidados', margin, y)
+
+        doc.setFontSize(11)
+        y += 25
+        doc.text(`Total de convidados: ${dashboard.total ?? 0}`, margin, y)
+        y += 18
+        doc.text(`Confirmados: ${dashboard.confirmados ?? 0}`, margin, y)
+        y += 18
+        doc.text(`Pendentes: ${dashboard.pendentes ?? 0}`, margin, y)
+        y += 18
+        doc.text(`Cancelados: ${dashboard.cancelados ?? 0}`, margin, y)
+
+        const headers = columns.map(column => column.header)
+        const rows = convidados.map(item => [
+            item.nome || '',
+            item.email || '',
+            item.telefone || '',
+            item.categoria || '',
+            item.confirmacao || '',
+            item.mesa_idmesa || ''
+        ])
+
+        autoTable(doc, {
+            head: [headers],
+            body: rows,
+            startY: y + 20,
+            styles: { fontSize: 10, cellPadding: 4 },
+            headStyles: { fillColor: '#C26C3A', textColor: '#ffffff' },
+            theme: 'grid',
+            margin: { left: margin, right: margin }
+        })
+
+        doc.save('dashboard.pdf')
+    }
+
 
     const buscarConvidados = async () => {
         try {
@@ -86,13 +129,13 @@ const Dashboard = () => {
 
                 <h1>Dashboard</h1>
                 <h4 className="text-muted">Gerencie os dados gerais do sistema</h4>
-                <Button onClick={() => window.print()} className={style.btnExportar}>Exportar para pdf</Button>
+                <Button onClick={exportarPdf} className={style.btnExportar}>Exportar para pdf</Button>
             </div>
 
 
 
 
-<Container fluid>
+<Container fluid id="dashboard-pdf">
 
             <div className={style.divCards}>
                 <Card className={style.card}>
