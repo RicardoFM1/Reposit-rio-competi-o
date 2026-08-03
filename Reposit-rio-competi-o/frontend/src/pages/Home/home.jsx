@@ -50,7 +50,7 @@ const Home = () => {
 
                 {telaAtiva === 'convidados' && <Convidados />}
 
-                {telaAtiva === 'checkins' && <Checkin />}
+                {telaAtiva === 'checkins' && <Checkin admin={admin} />}
 
             </main>
         </>

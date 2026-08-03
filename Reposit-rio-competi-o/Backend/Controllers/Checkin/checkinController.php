@@ -97,6 +97,9 @@ class CheckinController
     public function cancelarCheckin()
     {
         try {
+            // Apenas admin pode reverter/cancelar checkin
+            $this->apenasAdmin();
+
             $idConvidado = $_GET['id_convidado'];
             $idCheckin = $_GET['id_checkin'];
 

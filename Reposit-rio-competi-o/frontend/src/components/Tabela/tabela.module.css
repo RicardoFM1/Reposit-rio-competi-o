@@ -11,3 +11,8 @@
     background-color: rgb(194, 108, 58) !important;
     color: white !important;
 }
+
+.tableWrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}

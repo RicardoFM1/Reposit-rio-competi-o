@@ -13,7 +13,7 @@ import { CiSearch } from "react-icons/ci";
 
 
 
-const Checkin = () => {
+const Checkin = ({ admin }) => {
 
     const [checkins, setCheckins] = useState([])
     const [checkinsFiltrados, setCheckinsFiltrados] = useState([])
@@ -21,6 +21,7 @@ const Checkin = () => {
     const [checkinSelecionado, setCheckinSelecionado] = useState([])
     const [show, setShow] = useState(false)
     const [showReverter, setShowReverter] = useState(false)
+    const [sortOption, setSortOption] = useState('')
 
 
     const buscarCheckins = async () => {
@@ -39,9 +40,9 @@ const Checkin = () => {
 
     useEffect(() => {
 
-        setCheckinsFiltrados(
-            checkins.filter(c => (c.convidado.nome + "" + c.id_convidado + "" + c.convidado.confirmacao).toLowerCase().includes(search?.toLowerCase()))
-        )
+            setCheckinsFiltrados(
+                checkins.filter(c => (c.convidado.nome + "" + c.id_convidado + "" + c.convidado.confirmacao).toLowerCase().includes(search?.toLowerCase()))
+            )
     }, [search])
 
     useEffect(() => {
@@ -118,6 +119,29 @@ const Checkin = () => {
         }
     }
 
+    const getDisplayedRows = () => {
+        const rows = [...checkinsFiltrados]
+
+        if (!sortOption) return rows
+
+        switch (sortOption) {
+            case 'nome_asc':
+                return rows.sort((a, b) => (a.convidado?.nome || '').localeCompare(b.convidado?.nome || ''))
+            case 'nome_desc':
+                return rows.sort((a, b) => (b.convidado?.nome || '').localeCompare(a.convidado?.nome || ''))
+            case 'status_asc':
+                return rows.sort((a, b) => (a.convidado?.confirmacao || '').localeCompare(b.convidado?.confirmacao || ''))
+            case 'status_desc':
+                return rows.sort((a, b) => (b.convidado?.confirmacao || '').localeCompare(a.convidado?.confirmacao || ''))
+            case 'mesa_asc':
+                return rows.sort((a, b) => (String(a.mesa?.numero || '')).localeCompare(String(b.mesa?.numero || '')))
+            case 'mesa_desc':
+                return rows.sort((a, b) => (String(b.mesa?.numero || '')).localeCompare(String(a.mesa?.numero || '')))
+            default:
+                return rows
+        }
+    }
+
     const columns = [
         { header: "Nº", accessor: 'id_convidado' },
 
@@ -131,8 +155,10 @@ const Checkin = () => {
             header: 'Ações (Confirmar/Reverter)', accessor: 'acoes', render: (row) => (
                 <div className="d-flex gap-3">
                     <Button variant="success" onClick={() => handleConfirmar(row)}><FaCheck size={20} /></Button>
-                    <Button variant="danger" onClick={() => handleReverter(row)}><FaRedoAlt size={20} />
-                    </Button>
+                    {admin && (
+                        <Button variant="danger" onClick={() => handleReverter(row)}><FaRedoAlt size={20} />
+                        </Button>
+                    )}
                 </div>
             )
         },
@@ -152,18 +178,32 @@ const Checkin = () => {
 
                 <div className="me-4 d-flex gap-4">
                     <Form.Group>
-                    <InputGroup>
-                    <InputGroup.Text><CiSearch /></InputGroup.Text>
-                        <Form.Control
-                        placeholder="Busque um convidado"
-                        onChange={(e) => setSearch(e.target.value)}
-                        />
+                        <InputGroup>
+                            <InputGroup.Text><CiSearch /></InputGroup.Text>
+                            <Form.Control
+                                placeholder="Busque um convidado"
+                                onChange={(e) => setSearch(e.target.value)}
+                            />
                         </InputGroup>
-                        </Form.Group>
+                    </Form.Group>
+
+                    <Form.Group>
+                        <Form.Select value={sortOption} onChange={(e) => setSortOption(e.target.value)}>
+                            <option value="">Ordenar</option>
+                            <option value="nome_asc">Nome A → Z</option>
+                            <option value="nome_desc">Nome Z → A</option>
+                            <option value="status_asc">Status A → Z</option>
+                            <option value="status_desc">Status Z → A</option>
+                            <option value="mesa_asc">Mesa ↑</option>
+                            <option value="mesa_desc">Mesa ↓</option>
+                        </Form.Select>
+                    </Form.Group>
 
                 </div>
             </div>
-            <Tabela rows={checkinsFiltrados} columns={columns} keyField={'id_convidado'} />
+            <div className={style.tableWrapper}>
+                <Tabela rows={getDisplayedRows()} columns={columns} keyField={'id_convidado'} />
+            </div>
             <ModalConfirmacaoReverter show={showReverter} handleClose={handleClose} handleReverter={reverter} />
 
         </>

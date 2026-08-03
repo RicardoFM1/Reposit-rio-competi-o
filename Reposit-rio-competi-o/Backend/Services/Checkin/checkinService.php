@@ -48,9 +48,10 @@ class CheckinService
     {
         $query = $this->db->query('SELECT c.data_e_hora, c.id_checkin, 
         co.id_convidado,
-        co.nome as nome_convidado, co.email as email_convidado, co.confirmacao as confirmacao_convidado,
+        co.nome as nome_convidado, co.email as email_convidado, co.confirmacao as confirmacao_convidado, co.mesa_idmesa as mesa_idmesa,
+        m.numero as mesa_numero,
         u.nome as nome_usuario, u.email as email_usuario
-        FROM convidado co LEFT JOIN checkin c ON c.convidado_idconvidado = co.id_convidado LEFT JOIN usuario u ON c.usuario_idusuario = u.id_usuario WHERE co.confirmacao IN ("pendente", "confirmado") ORDER BY co.id_convidado');
+        FROM convidado co LEFT JOIN checkin c ON c.convidado_idconvidado = co.id_convidado LEFT JOIN usuario u ON c.usuario_idusuario = u.id_usuario LEFT JOIN mesa m ON m.id_mesa = co.mesa_idmesa WHERE co.confirmacao IN ("pendente", "confirmado") ORDER BY co.id_convidado');
 
         $query->execute();
         $resultado = [];
@@ -79,6 +80,10 @@ class CheckinService
                     'nome' => $row['nome_convidado'],
                     'email' => $row['email_convidado'],
                     'confirmacao' => $row['confirmacao_convidado']
+                ],
+                'mesa' => [
+                    'id' => $row['mesa_idmesa'] ?? null,
+                    'numero' => $row['mesa_numero'] ?? null
                 ]
             ];
         }
